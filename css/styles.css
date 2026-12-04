@@ -1,0 +1,265 @@
+
+/* =================================
+   1. RESET E CONFIGURAÇÕES GERAIS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+    background-color: #F3E9D2;
+}
+
+/* =================================
+   2. BARRA DE NAVEGAÇÃO
+================================= */
+
+header {
+    background-color: #4A3828;
+    padding: 18px 8%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #F3E9D2;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: #F3E9D2;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #C49A5A;
+}
+
+/* =================================
+   3. SEÇÃO PRINCIPAL (HERO)
+================================= */
+
+.hero {
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #6B705C,
+        #4A3828
+    );
+
+    animation: aparecer 1s ease-in-out;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+/* Animação da seção principal */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   4. BOTÃO PRINCIPAL
+================================= */
+
+.btn-primary {
+    display: inline-block;
+    background-color: #C49A5A;
+    color: #FFFFFF;
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #D8C3A5;
+    color: #4A3828;
+    transform: translateY(-3px);
+}
+
+/* =================================
+   5. SEÇÕES GERAIS
+================================= */
+
+.about,
+.projects,
+.contact {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+h2 {
+    color: #4A3828;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+/* =================================
+   6. SEÇÃO SOBRE MIM
+================================= */
+
+.about p {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 17px;
+}
+
+/* =================================
+   7. SEÇÃO DE PROJETOS
+================================= */
+
+.projects {
+    background-color: #D8C3A5;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.project-card {
+    background-color: #F3E9D2;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.project-image {
+    background-color: #6B705C;
+    color: white;
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.project-card h3 {
+    color: #4A3828;
+    margin-bottom: 10px;
+}
+
+/* =================================
+   8. SEÇÃO DE CONTATO E RODAPÉ
+================================= */
+
+.contact {
+    background-color: #F3E9D2;
+}
+
+.contact p {
+    margin: 8px 0;
+}
+
+footer {
+    background-color: #4A3828;
+    color: #F3E9D2;
+    text-align: center;
+    padding: 20px;
+}
+
+/* =================================
+   9. RESPONSIVIDADE - TABLETS
+================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+/* =================================
+   10. RESPONSIVIDADE - CELULARES
+================================= */
+
+@media (max-width: 480px) {
+
+    .nav-links {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .about,
+    .projects,
+    .contact {
+        padding: 40px 20px;
+    }
+}
